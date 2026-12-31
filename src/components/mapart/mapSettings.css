@@ -1,3 +1,31 @@
+.settingsDiv {
+  box-sizing: border-box;
+  width: 44rem;
+  max-width: 100%;
+  text-align: left;
+}
+
+.settingRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-block: 0.25em;
+}
+
+.settingLabel {
+  flex: 1;
+}
+
+.settingControl {
+  min-width: 0;
+  text-align: right;
+}
+
+.settingControl select,
+.settingControl input {
+  max-width: 100%;
+}
+
 .settingsGroup {
   margin-block-start: 0.2em;
   margin-block-end: 0.2em;
