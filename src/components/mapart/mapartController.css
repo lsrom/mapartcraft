@@ -1,4 +1,13 @@
-.mapartController,
+.mapartController {
+  display: flex;
+  flex-direction: column;
+}
+
+.mapartController > .settingsDiv {
+  align-self: center;
+}
+
+.mapartWorkspace,
 .sectionsPreviewSettingsMaterials {
   display: flex;
   flex-direction: row;

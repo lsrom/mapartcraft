@@ -65,8 +65,8 @@ class Root extends Component {
           <span><h1>MapartCraft</h1>{this.props.match.params.countryCode && this.props.match.params.countryCode !== "en" && <small>{this.getLocaleString("TRANSLATION/CREDITS")}</small>}</span>
           <Languages />
         </div>
-        <Header getLocaleString={this.getLocaleString} countryCode={this.props.match.params.countryCode} />
         <MapartController getLocaleString={this.getLocaleString} onCorruptedPreset={this.showCorruptedPresetWarning} />
+        <Header getLocaleString={this.getLocaleString} countryCode={this.props.match.params.countryCode} />
         <div className="fixedMessages">
           {displayingEdgeWarning ? (
             <div className="fixedMessage">

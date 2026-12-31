@@ -35,10 +35,10 @@ class MapartController extends Component {
     optionValue_cropImage_percent_x: 50,
     optionValue_cropImage_percent_y: 50,
     optionValue_showGridOverlay: false,
-    optionValue_staircasing: MapModes.SCHEMATIC_NBT.staircaseModes.VALLEY.uniqueId,
-    optionValue_whereSupportBlocks: WhereSupportBlocksModes.ALL_OPTIMIZED.uniqueId,
+    optionValue_staircasing: MapModes.SCHEMATIC_NBT.staircaseModes.OFF.uniqueId,
+    optionValue_whereSupportBlocks: WhereSupportBlocksModes.NONE.uniqueId,
     optionValue_supportBlock: "cobblestone",
-    optionValue_noSupportBlocksFirstRow: false,
+    optionValue_noSupportBlocksFirstRow: true,
     optionValue_transparency: false,
     optionValue_transparencyTolerance: 128,
     optionValue_mapdatFilenameUseId: true,
@@ -782,114 +782,84 @@ class MapartController extends Component {
     } = this.state;
     return (
       <div className="mapartController">
-        <BlockSelection
+        <MapSettings
           getLocaleString={getLocaleString}
           coloursJSON={coloursJSON}
-          onChangeColourSetBlock={this.handleChangeColourSetBlock}
           optionValue_version={optionValue_version}
+          onOptionChange_version={this.onOptionChange_version}
           optionValue_modeNBTOrMapdat={optionValue_modeNBTOrMapdat}
+          onOptionChange_modeNBTOrMapdat={this.onOptionChange_modeNBTOrMapdat}
+          optionValue_mapSize_x={optionValue_mapSize_x}
+          onOptionChange_mapSize_x={this.onOptionChange_mapSize_x}
+          optionValue_mapSize_y={optionValue_mapSize_y}
+          onOptionChange_mapSize_y={this.onOptionChange_mapSize_y}
+          optionValue_cropImage={optionValue_cropImage}
+          onOptionChange_cropImage={this.onOptionChange_cropImage}
+          optionValue_cropImage_zoom={optionValue_cropImage_zoom}
+          onOptionChange_cropImage_zoom={this.onOptionChange_cropImage_zoom}
+          optionValue_cropImage_percent_x={optionValue_cropImage_percent_x}
+          onOptionChange_cropImage_percent_x={this.onOptionChange_cropImage_percent_x}
+          optionValue_cropImage_percent_y={optionValue_cropImage_percent_y}
+          onOptionChange_cropImage_percent_y={this.onOptionChange_cropImage_percent_y}
+          optionValue_showGridOverlay={optionValue_showGridOverlay}
+          onOptionChange_showGridOverlay={this.onOptionChange_showGridOverlay}
           optionValue_staircasing={optionValue_staircasing}
-          selectedBlocks={selectedBlocks}
-          presets={presets}
-          selectedPresetName={selectedPresetName}
-          canDeletePreset={this.canDeletePreset}
-          onPresetChange={this.handlePresetChange}
-          onDeletePreset={this.handleDeletePreset}
-          onSavePreset={this.handleSavePreset}
-          onSharePreset={this.handleSharePreset}
-          onGetPDNPaletteClicked={this.handleGetPDNPaletteClicked}
-          handleAddCustomBlock={this.handleAddCustomBlock}
-          handleDeleteCustomBlock={this.handleDeleteCustomBlock}
+          onOptionChange_staircasing={this.onOptionChange_staircasing}
+          optionValue_whereSupportBlocks={optionValue_whereSupportBlocks}
+          onOptionChange_WhereSupportBlocks={this.onOptionChange_WhereSupportBlocks}
+          optionValue_supportBlock={optionValue_supportBlock}
+          setOption_SupportBlock={this.setOption_SupportBlock}
+          optionValue_noSupportBlocksFirstRow={optionValue_noSupportBlocksFirstRow}
+          onOptionChange_noSupportBlocksFirstRow={this.onOptionChange_noSupportBlocksFirstRow}
+          optionValue_transparency={optionValue_transparency}
+          onOptionChange_transparency={this.onOptionChange_transparency}
+          optionValue_transparencyTolerance={optionValue_transparencyTolerance}
+          onOptionChange_transparencyTolerance={this.onOptionChange_transparencyTolerance}
+          optionValue_mapdatFilenameUseId={optionValue_mapdatFilenameUseId}
+          onOptionChange_mapdatFilenameUseId={this.onOptionChange_mapdatFilenameUseId}
+          optionValue_mapdatFilenameIdStart={optionValue_mapdatFilenameIdStart}
+          onOptionChange_mapdatFilenameIdStart={this.onOptionChange_mapdatFilenameIdStart}
+          optionValue_betterColour={optionValue_betterColour}
+          onOptionChange_BetterColour={this.onOptionChange_BetterColour}
+          optionValue_dithering={optionValue_dithering}
+          onOptionChange_dithering={this.onOptionChange_dithering}
+          optionValue_preprocessingEnabled={optionValue_preprocessingEnabled}
+          onOptionChange_PreProcessingEnabled={this.onOptionChange_PreProcessingEnabled}
+          preProcessingValue_brightness={preProcessingValue_brightness}
+          onOptionChange_PreProcessingBrightness={this.onOptionChange_PreProcessingBrightness}
+          preProcessingValue_contrast={preProcessingValue_contrast}
+          onOptionChange_PreProcessingContrast={this.onOptionChange_PreProcessingContrast}
+          preProcessingValue_saturation={preProcessingValue_saturation}
+          onOptionChange_PreProcessingSaturation={this.onOptionChange_PreProcessingSaturation}
+          preProcessingValue_backgroundColourSelect={preProcessingValue_backgroundColourSelect}
+          onOptionChange_PreProcessingBackgroundColourSelect={this.onOptionChange_PreProcessingBackgroundColourSelect}
+          preProcessingValue_backgroundColour={preProcessingValue_backgroundColour}
+          onOptionChange_PreProcessingBackgroundColour={this.onOptionChange_PreProcessingBackgroundColour}
+          optionValue_extras_moreStaircasingOptions={optionValue_extras_moreStaircasingOptions}
+          onOptionChange_extras_moreStaircasingOptions={this.onOptionChange_extras_moreStaircasingOptions}
         />
-        <div className="sectionsPreviewSettingsMaterials">
-          <MapPreview
+        <div className="mapartWorkspace">
+          <BlockSelection
             getLocaleString={getLocaleString}
             coloursJSON={coloursJSON}
-            selectedBlocks={selectedBlocks}
+            onChangeColourSetBlock={this.handleChangeColourSetBlock}
             optionValue_version={optionValue_version}
             optionValue_modeNBTOrMapdat={optionValue_modeNBTOrMapdat}
-            optionValue_mapSize_x={optionValue_mapSize_x}
-            optionValue_mapSize_y={optionValue_mapSize_y}
-            optionValue_cropImage={optionValue_cropImage}
-            optionValue_cropImage_zoom={optionValue_cropImage_zoom}
-            optionValue_cropImage_percent_x={optionValue_cropImage_percent_x}
-            optionValue_cropImage_percent_y={optionValue_cropImage_percent_y}
-            optionValue_showGridOverlay={optionValue_showGridOverlay}
             optionValue_staircasing={optionValue_staircasing}
-            optionValue_whereSupportBlocks={optionValue_whereSupportBlocks}
-            optionValue_transparency={optionValue_transparency}
-            optionValue_transparencyTolerance={optionValue_transparencyTolerance}
-            optionValue_betterColour={optionValue_betterColour}
-            optionValue_dithering={optionValue_dithering}
-            optionValue_preprocessingEnabled={optionValue_preprocessingEnabled}
-            preProcessingValue_brightness={preProcessingValue_brightness}
-            preProcessingValue_contrast={preProcessingValue_contrast}
-            preProcessingValue_saturation={preProcessingValue_saturation}
-            preProcessingValue_backgroundColourSelect={preProcessingValue_backgroundColourSelect}
-            preProcessingValue_backgroundColour={preProcessingValue_backgroundColour}
-            uploadedImage={uploadedImage}
-            onFileDialogEvent={this.onFileDialogEvent}
-            onGetMapMaterials={this.handleSetMapMaterials}
-            onMapPreviewWorker_begin={this.onMapPreviewWorker_begin}
+            selectedBlocks={selectedBlocks}
+            presets={presets}
+            selectedPresetName={selectedPresetName}
+            canDeletePreset={this.canDeletePreset}
+            onPresetChange={this.handlePresetChange}
+            onDeletePreset={this.handleDeletePreset}
+            onSavePreset={this.handleSavePreset}
+            onSharePreset={this.handleSharePreset}
+            onGetPDNPaletteClicked={this.handleGetPDNPaletteClicked}
+            handleAddCustomBlock={this.handleAddCustomBlock}
+            handleDeleteCustomBlock={this.handleDeleteCustomBlock}
           />
-          <div style={{ display: "block" }}>
-            <MapSettings
-              getLocaleString={getLocaleString}
-              coloursJSON={coloursJSON}
-              optionValue_version={optionValue_version}
-              onOptionChange_version={this.onOptionChange_version}
-              optionValue_modeNBTOrMapdat={optionValue_modeNBTOrMapdat}
-              onOptionChange_modeNBTOrMapdat={this.onOptionChange_modeNBTOrMapdat}
-              optionValue_mapSize_x={optionValue_mapSize_x}
-              onOptionChange_mapSize_x={this.onOptionChange_mapSize_x}
-              optionValue_mapSize_y={optionValue_mapSize_y}
-              onOptionChange_mapSize_y={this.onOptionChange_mapSize_y}
-              optionValue_cropImage={optionValue_cropImage}
-              onOptionChange_cropImage={this.onOptionChange_cropImage}
-              optionValue_cropImage_zoom={optionValue_cropImage_zoom}
-              onOptionChange_cropImage_zoom={this.onOptionChange_cropImage_zoom}
-              optionValue_cropImage_percent_x={optionValue_cropImage_percent_x}
-              onOptionChange_cropImage_percent_x={this.onOptionChange_cropImage_percent_x}
-              optionValue_cropImage_percent_y={optionValue_cropImage_percent_y}
-              onOptionChange_cropImage_percent_y={this.onOptionChange_cropImage_percent_y}
-              optionValue_showGridOverlay={optionValue_showGridOverlay}
-              onOptionChange_showGridOverlay={this.onOptionChange_showGridOverlay}
-              optionValue_staircasing={optionValue_staircasing}
-              onOptionChange_staircasing={this.onOptionChange_staircasing}
-              optionValue_whereSupportBlocks={optionValue_whereSupportBlocks}
-              onOptionChange_WhereSupportBlocks={this.onOptionChange_WhereSupportBlocks}
-              optionValue_supportBlock={optionValue_supportBlock}
-              setOption_SupportBlock={this.setOption_SupportBlock}
-              optionValue_noSupportBlocksFirstRow={optionValue_noSupportBlocksFirstRow}
-              onOptionChange_noSupportBlocksFirstRow={this.onOptionChange_noSupportBlocksFirstRow}
-              optionValue_transparency={optionValue_transparency}
-              onOptionChange_transparency={this.onOptionChange_transparency}
-              optionValue_transparencyTolerance={optionValue_transparencyTolerance}
-              onOptionChange_transparencyTolerance={this.onOptionChange_transparencyTolerance}
-              optionValue_mapdatFilenameUseId={optionValue_mapdatFilenameUseId}
-              onOptionChange_mapdatFilenameUseId={this.onOptionChange_mapdatFilenameUseId}
-              optionValue_mapdatFilenameIdStart={optionValue_mapdatFilenameIdStart}
-              onOptionChange_mapdatFilenameIdStart={this.onOptionChange_mapdatFilenameIdStart}
-              optionValue_betterColour={optionValue_betterColour}
-              onOptionChange_BetterColour={this.onOptionChange_BetterColour}
-              optionValue_dithering={optionValue_dithering}
-              onOptionChange_dithering={this.onOptionChange_dithering}
-              optionValue_preprocessingEnabled={optionValue_preprocessingEnabled}
-              onOptionChange_PreProcessingEnabled={this.onOptionChange_PreProcessingEnabled}
-              preProcessingValue_brightness={preProcessingValue_brightness}
-              onOptionChange_PreProcessingBrightness={this.onOptionChange_PreProcessingBrightness}
-              preProcessingValue_contrast={preProcessingValue_contrast}
-              onOptionChange_PreProcessingContrast={this.onOptionChange_PreProcessingContrast}
-              preProcessingValue_saturation={preProcessingValue_saturation}
-              onOptionChange_PreProcessingSaturation={this.onOptionChange_PreProcessingSaturation}
-              preProcessingValue_backgroundColourSelect={preProcessingValue_backgroundColourSelect}
-              onOptionChange_PreProcessingBackgroundColourSelect={this.onOptionChange_PreProcessingBackgroundColourSelect}
-              preProcessingValue_backgroundColour={preProcessingValue_backgroundColour}
-              onOptionChange_PreProcessingBackgroundColour={this.onOptionChange_PreProcessingBackgroundColour}
-              optionValue_extras_moreStaircasingOptions={optionValue_extras_moreStaircasingOptions}
-              onOptionChange_extras_moreStaircasingOptions={this.onOptionChange_extras_moreStaircasingOptions}
-            />
-            <GreenButtons
+          <div className="sectionsPreviewSettingsMaterials">
+            <MapPreview
               getLocaleString={getLocaleString}
               coloursJSON={coloursJSON}
               selectedBlocks={selectedBlocks}
@@ -901,14 +871,11 @@ class MapartController extends Component {
               optionValue_cropImage_zoom={optionValue_cropImage_zoom}
               optionValue_cropImage_percent_x={optionValue_cropImage_percent_x}
               optionValue_cropImage_percent_y={optionValue_cropImage_percent_y}
+              optionValue_showGridOverlay={optionValue_showGridOverlay}
               optionValue_staircasing={optionValue_staircasing}
               optionValue_whereSupportBlocks={optionValue_whereSupportBlocks}
-              optionValue_supportBlock={optionValue_supportBlock}
-              optionValue_noSupportBlocksFirstRow={optionValue_noSupportBlocksFirstRow}
               optionValue_transparency={optionValue_transparency}
               optionValue_transparencyTolerance={optionValue_transparencyTolerance}
-              optionValue_mapdatFilenameUseId={optionValue_mapdatFilenameUseId}
-              optionValue_mapdatFilenameIdStart={optionValue_mapdatFilenameIdStart}
               optionValue_betterColour={optionValue_betterColour}
               optionValue_dithering={optionValue_dithering}
               optionValue_preprocessingEnabled={optionValue_preprocessingEnabled}
@@ -918,22 +885,57 @@ class MapartController extends Component {
               preProcessingValue_backgroundColourSelect={preProcessingValue_backgroundColourSelect}
               preProcessingValue_backgroundColour={preProcessingValue_backgroundColour}
               uploadedImage={uploadedImage}
-              uploadedImage_baseFilename={uploadedImage_baseFilename}
-              currentMaterialsData={currentMaterialsData}
-              mapPreviewWorker_inProgress={mapPreviewWorker_inProgress}
-              downloadBlobFile={this.downloadBlobFile}
-              onGetViewOnlineNBT={this.onGetViewOnlineNBT}
+              onFileDialogEvent={this.onFileDialogEvent}
+              onGetMapMaterials={this.handleSetMapMaterials}
+              onMapPreviewWorker_begin={this.onMapPreviewWorker_begin}
             />
+            <div style={{ display: "block" }}>
+              <GreenButtons
+                getLocaleString={getLocaleString}
+                coloursJSON={coloursJSON}
+                selectedBlocks={selectedBlocks}
+                optionValue_version={optionValue_version}
+                optionValue_modeNBTOrMapdat={optionValue_modeNBTOrMapdat}
+                optionValue_mapSize_x={optionValue_mapSize_x}
+                optionValue_mapSize_y={optionValue_mapSize_y}
+                optionValue_cropImage={optionValue_cropImage}
+                optionValue_cropImage_zoom={optionValue_cropImage_zoom}
+                optionValue_cropImage_percent_x={optionValue_cropImage_percent_x}
+                optionValue_cropImage_percent_y={optionValue_cropImage_percent_y}
+                optionValue_staircasing={optionValue_staircasing}
+                optionValue_whereSupportBlocks={optionValue_whereSupportBlocks}
+                optionValue_supportBlock={optionValue_supportBlock}
+                optionValue_noSupportBlocksFirstRow={optionValue_noSupportBlocksFirstRow}
+                optionValue_transparency={optionValue_transparency}
+                optionValue_transparencyTolerance={optionValue_transparencyTolerance}
+                optionValue_mapdatFilenameUseId={optionValue_mapdatFilenameUseId}
+                optionValue_mapdatFilenameIdStart={optionValue_mapdatFilenameIdStart}
+                optionValue_betterColour={optionValue_betterColour}
+                optionValue_dithering={optionValue_dithering}
+                optionValue_preprocessingEnabled={optionValue_preprocessingEnabled}
+                preProcessingValue_brightness={preProcessingValue_brightness}
+                preProcessingValue_contrast={preProcessingValue_contrast}
+                preProcessingValue_saturation={preProcessingValue_saturation}
+                preProcessingValue_backgroundColourSelect={preProcessingValue_backgroundColourSelect}
+                preProcessingValue_backgroundColour={preProcessingValue_backgroundColour}
+                uploadedImage={uploadedImage}
+                uploadedImage_baseFilename={uploadedImage_baseFilename}
+                currentMaterialsData={currentMaterialsData}
+                mapPreviewWorker_inProgress={mapPreviewWorker_inProgress}
+                downloadBlobFile={this.downloadBlobFile}
+                onGetViewOnlineNBT={this.onGetViewOnlineNBT}
+              />
+            </div>
+            {optionValue_modeNBTOrMapdat === MapModes.SCHEMATIC_NBT.uniqueId ? (
+              <Materials
+                getLocaleString={getLocaleString}
+                coloursJSON={coloursJSON}
+                optionValue_version={optionValue_version}
+                optionValue_supportBlock={optionValue_supportBlock}
+                currentMaterialsData={currentMaterialsData}
+              />
+            ) : null}
           </div>
-          {optionValue_modeNBTOrMapdat === MapModes.SCHEMATIC_NBT.uniqueId ? (
-            <Materials
-              getLocaleString={getLocaleString}
-              coloursJSON={coloursJSON}
-              optionValue_version={optionValue_version}
-              optionValue_supportBlock={optionValue_supportBlock}
-              currentMaterialsData={currentMaterialsData}
-            />
-          ) : null}
         </div>
         {viewOnline_NBT !== null &&
           (viewOnline_3D ? (
