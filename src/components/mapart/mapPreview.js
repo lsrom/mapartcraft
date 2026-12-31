@@ -18,6 +18,7 @@ import "./mapPreview.css";
 class MapPreview extends Component {
   state = {
     mapPreviewSizeScale: 2,
+    mapPreviewFitScale: null,
     workerProgress: 0,
   };
 
@@ -28,7 +29,44 @@ class MapPreview extends Component {
     this.canvasRef_source = createRef(); // hidden source canvas that at all times contains the uploaded image
     this.canvasRef_display = createRef(); // display canvas that displays to the user, may be pixels, may be image
     this.fileInputRef = createRef();
+    this.previewRef = createRef();
   }
+
+  componentDidMount() {
+    this.fitPreviewToViewport();
+    window.addEventListener("resize", this.onViewportResize);
+  }
+
+  fitPreviewToViewport = () => {
+    const preview = this.previewRef.current;
+    const bodyStyle = window.getComputedStyle(document.body);
+    const previewStyle = window.getComputedStyle(preview);
+    const pixels = (value) => parseFloat(value) || 0;
+    const availableWidth = document.documentElement.clientWidth
+      - pixels(bodyStyle.marginLeft) - pixels(bodyStyle.marginRight)
+      - pixels(bodyStyle.paddingLeft) - pixels(bodyStyle.paddingRight)
+      - pixels(previewStyle.paddingLeft) - pixels(previewStyle.paddingRight);
+    // Reserve room for the title, zoom controls and progress bar. Use the viewport's
+    // height rather than the preview's page position so scrolling does not affect zoom.
+    const controlsHeight = preview.getBoundingClientRect().height - this.canvasRef_display.current.getBoundingClientRect().height;
+    const availableHeight = window.innerHeight - controlsHeight
+      - pixels(bodyStyle.marginTop) - pixels(bodyStyle.marginBottom)
+      - pixels(bodyStyle.paddingTop) - pixels(bodyStyle.paddingBottom);
+    this.setState({
+      mapPreviewFitScale: Math.min(
+        Math.max(1, availableWidth) / (128 * this.props.optionValue_mapSize_x),
+        Math.max(1, availableHeight) / (128 * this.props.optionValue_mapSize_y)
+      ),
+    });
+  };
+
+  onViewportResize = () => {
+    if (this.state.mapPreviewFitScale !== null) {
+      this.fitPreviewToViewport();
+    }
+  };
+
+  getPreviewScale = () => Math.min(this.state.mapPreviewSizeScale, this.state.mapPreviewFitScale ?? Infinity);
 
   shouldCanvasUpdate_source(prevProps, newProps, prevState, newState) {
     const propChanges = [
@@ -94,6 +132,9 @@ class MapPreview extends Component {
   }
 
   componentDidUpdate(prevProps, prevState) {
+    if (prevProps.optionValue_mapSize_x !== this.props.optionValue_mapSize_x || prevProps.optionValue_mapSize_y !== this.props.optionValue_mapSize_y) {
+      this.fitPreviewToViewport();
+    }
     if (this.shouldCanvasUpdate_source(prevProps, this.props, prevState, this.state)) {
       this.updateCanvas_source(); // draw uploaded image on source canvas
     }
@@ -321,17 +362,20 @@ class MapPreview extends Component {
 
   increasePreviewScale = () => {
     this.setState({
-      mapPreviewSizeScale: this.state.mapPreviewSizeScale * 1.2,
+      mapPreviewSizeScale: this.getPreviewScale() * 1.2,
+      mapPreviewFitScale: null,
     });
   };
 
   decreasePreviewScale = () => {
     this.setState({
-      mapPreviewSizeScale: this.state.mapPreviewSizeScale / 1.2,
+      mapPreviewSizeScale: this.getPreviewScale() / 1.2,
+      mapPreviewFitScale: null,
     });
   };
 
   componentWillUnmount() {
+    window.removeEventListener("resize", this.onViewportResize);
     this.mapCanvasWorker.terminate();
   }
 
@@ -345,9 +389,10 @@ class MapPreview extends Component {
       onFileDialogEvent,
       uploadedImage,
     } = this.props;
-    const { mapPreviewSizeScale, workerProgress } = this.state;
+    const { workerProgress } = this.state;
+    const mapPreviewSizeScale = this.getPreviewScale();
     return (
-      <div className="section mapPreviewDiv">
+      <div className="section mapPreviewDiv" ref={this.previewRef}>
         <h2>{getLocaleString("MAP-PREVIEW/TITLE")}</h2>
         <input type="file" className="imgUpload" ref={this.fileInputRef} onChange={onFileDialogEvent} />
         <div>
