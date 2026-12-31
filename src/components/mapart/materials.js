@@ -62,10 +62,12 @@ class Materials extends Component {
     const numberOfStacks = Math.floor(count / 64);
     const remainder = count % 64;
     const numberOfShulkers = count / 1728;
-    return `${count.toString()}${
+    return `${count.toLocaleString()}${
       numberOfStacks !== 0
-        ? ` (${numberOfStacks.toString()}x64${remainder !== 0 ? ` + ${remainder.toString()}` : ""}${
-            numberOfShulkers >= 1 ? `, ${numberOfShulkers.toFixed(2)} SB` : ""
+        ? ` (${numberOfStacks.toLocaleString()}x64${remainder !== 0 ? ` + ${remainder.toLocaleString()}` : ""}${
+            numberOfShulkers >= 1
+              ? `, ${numberOfShulkers.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} SB`
+              : ""
           })`
         : ""
     }`;
